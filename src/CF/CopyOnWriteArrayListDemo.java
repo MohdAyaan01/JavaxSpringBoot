@@ -18,17 +18,30 @@ public class CopyOnWriteArrayListDemo {
 
         //
          //Ex
+//        List<String> shoppingList = new ArrayList<>();
+//        shoppingList.add("Milk");
+//        shoppingList.add("Eggs");
+//        shoppingList.add("Bread");
+//        System.out.println("Initial Shopping List: " + shoppingList);
+//        for(String item:shoppingList){
+//            System.out.println(item);
+//            //try to modify list while reading
+//            if(item.equals("Eggs")){
+//                shoppingList.add("Butter");
+//                System.out.println("Added Butter While Reading");
+//            }
+//        }
+//        System.out.println("Updated Shopping List" + shoppingList);
         List<String> shoppingList = new ArrayList<>();
         shoppingList.add("Milk");
         shoppingList.add("Eggs");
         shoppingList.add("Bread");
-        System.out.println("Initial Shopping List: " + shoppingList);
+        System.out.println("Initial Shopping List" + shoppingList);
         for(String item:shoppingList){
             System.out.println(item);
-            //try to modify list while reading
             if(item.equals("Eggs")){
                 shoppingList.add("Butter");
-                System.out.println("Added Butter While Reading");
+                System.out.println("Add Butter While Reading");
             }
         }
         System.out.println("Updated Shopping List" + shoppingList);
