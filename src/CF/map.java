@@ -6,7 +6,7 @@ import java.util.*;
 //Hashmap
 public class map {
     public static void main(String[] args){
-        HashMap<Integer, String> hashMap = new HashMap<>();
+        HashMap<Integer, String> hashMap = new HashMap<>(17,0.5f);
         hashMap.put(1,"Ayaan");
         hashMap.put(2,"Mohd");
         hashMap.put(3,"Siddiqui");
@@ -28,7 +28,7 @@ public class map {
         }
         System.out.println(hashMap);
         //hashMap.remove(2);
-        boolean res = hashMap.remove(1,"Nititn");
+        boolean res = hashMap.remove(1,"Nitin");
         System.out.println("REMOVED ? :" + res);
         System.out.println(hashMap);
 
