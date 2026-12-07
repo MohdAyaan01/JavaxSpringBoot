@@ -1,10 +1,9 @@
 package CF;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 
-public class LinkedHashMapDemo {
+public class LinkedHashMapDemo<K, V> {
     public static void main(String[] args){
         LinkedHashMap<String , Integer> linkedHashMap = new LinkedHashMap<>(11,0.3f,true);//Double Linked List it store all the entries
         linkedHashMap.put("Orange",10);
@@ -13,7 +12,7 @@ public class LinkedHashMapDemo {
         linkedHashMap.get("Mango");
         linkedHashMap.get("Guava");
         linkedHashMap.get("Mango");
-        for(Map.Entry<String,Integer> entry:linkedHashMap.entrySet()){
+       for(Map.Entry<String,Integer> entry:linkedHashMap.entrySet()){
             System.out.println(entry.getKey() + ": " + entry.getValue());
         }
         HashMap<String,Integer> hashMap = new HashMap<>();
