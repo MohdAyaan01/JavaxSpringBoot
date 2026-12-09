@@ -1,20 +1,30 @@
 package CF;
 
 import java.util.*;
-import java.util.concurrent.ConcurrentMap;
 
-class Student{
+class Student implements Comparable<Student>{
     private String Name;
     private double Gpa;
-    public Student(String Name, double Gpa){
+    public Student(String Name , double Gpa){
         this.Name = Name;
         this.Gpa = Gpa;
     }
     public String GetName(){
         return Name;
     }
-    public double GetGpa(){
+    public double GetGpa() {
         return Gpa;
+    }
+    @Override
+    public int compareTo(Student o){
+        return Double.compare(o.GetGpa(), this.GetGpa());
+    }
+    @Override
+    public String toString() {
+        return "Student{" +
+                "Name='" + Name + '\'' +
+                ", Gpa=" + Gpa +
+                '}';
     }
 }
 //Ascending
@@ -30,6 +40,8 @@ class MyComparator implements Comparator<Integer> {
     public int compare(Integer o1, Integer o2) {
         return o2 - o1;
     }
+    //4.compareTo(3) --> 4,3
+
 }
     public class main {
         public static void main(String[] args) {
@@ -49,9 +61,9 @@ class MyComparator implements Comparator<Integer> {
             //Student
             List<Student> students = new ArrayList<>();
         students.add(new Student("Alice",3.5));
-        students.add(new Student("Ali",3.8));
-        students.add(new Student("ce",3.7));
-        students.add(new Student("Ae",3.6));
+        students.add(new Student("Ali",4.5));
+        students.add(new Student("ce",5.6));
+        students.add(new Student("Ae",6.5));
         Comparator<Student> comparator = Comparator.comparing(Student::GetGpa).reversed().thenComparing(Student::GetName);
         students.sort((a,b)->{
             if(b.GetGpa() - a.GetGpa() > 0){
@@ -68,4 +80,6 @@ class MyComparator implements Comparator<Integer> {
         }
         }
     }
+
+
 
