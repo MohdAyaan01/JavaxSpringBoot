@@ -1,9 +1,10 @@
 package CF;
 
 
+import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
-
+/*
 public class WeakHashMapDemo {
     public static void main(String[] args) {
         WeakHashMap<String,Image> imageCache = new WeakHashMap<>();
@@ -37,6 +38,46 @@ class Image{
     private String name;
 
     public Image(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public String toString() {
+        return "Image{" +
+                "name='" + name + '\'' +
+                '}';
+    }
+}*/
+public class WeakHashMapDemo {
+    public static void main(String[] args) {
+        WeakHashMap<String, Image> imageCache = new WeakHashMap<>();
+        LoadCache(imageCache);
+        System.out.println(imageCache);
+        System.gc();
+        SimulateApplicationRunning();
+        System.out.println("Cache After Running (Some Entries May Be Cleared: " + imageCache);
+
+    }
+    private static void SimulateApplicationRunning(){
+        try{
+            System.out.println("SimulateApplicationRunning");
+            Thread.sleep(10000);
+        }catch (InterruptedException e){
+            e.printStackTrace();
+        }
+    }
+        public static void LoadCache (Map<String, Image> imageCache){
+        String K1 = new String("img1");
+        String K2 = new String("img2");
+        imageCache.put(K1,new Image("Image1"));
+        imageCache.put(K2,new Image("Image2"));
+            System.out.println(imageCache);
+        }
+    }
+
+class Image{
+    private String name;
+    Image(String name){
         this.name = name;
     }
 
