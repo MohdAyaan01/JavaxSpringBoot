@@ -2,7 +2,7 @@ package CF;
 
 import java.util.concurrent.ConcurrentSkipListSet;
 import java.util.concurrent.CopyOnWriteArraySet;
-
+/*
 public class CopyOnWriteArraySetDemo {
     public static void main(String[] args){
         //Thread-Safe
@@ -26,5 +26,18 @@ public class CopyOnWriteArraySetDemo {
                 concurrentSkipListSet.add(6);
             }
         }
+    }
+}*/
+public class CopyOnWriteArraySetDemo {
+    public static void main(String[] args){
+        CopyOnWriteArraySet<Integer> set = new CopyOnWriteArraySet<>();
+        set.add(1);
+        set.add(2);
+        set.add(2);//Ignored Duplicate
+        System.out.println(set);//[1,2]
+        for(Integer n:set){
+            set.add(99);//Safe , No Exception
+        }
+        System.out.println(set);//1,2,99
     }
 }

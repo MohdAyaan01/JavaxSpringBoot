@@ -3,7 +3,7 @@ package CF;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
-
+/*
 public class EnumMapDemo {
     public static void main(String[] args){
         // array of size same as enum
@@ -19,4 +19,17 @@ public class EnumMapDemo {
 }
 enum Day{
     MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+}
+*/
+
+public class EnumMapDemo {
+    public static void main(String[] args){
+        Map<Day,String> map = new EnumMap<>(Day.class);
+        map.put(Day.TUESDAY,"Gym");
+        map.put(Day.FRIDAY,"Walk");
+        System.out.println(Day.MONDAY.ordinal());
+    }
+}
+enum Day{
+    MONDAY,TUESDAY,WEDNESDAY,THURSDAY,FRIDAY,SATURDAY,SUNDAY
 }

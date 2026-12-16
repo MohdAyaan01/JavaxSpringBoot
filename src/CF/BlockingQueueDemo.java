@@ -1,9 +1,11 @@
 package CF;
 
-import java.awt.*;
 import java.util.Comparator;
-import java.util.concurrent.*;
-
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.PriorityBlockingQueue;
+/*
 class Producer implements Runnable{
     private BlockingQueue<Integer> queue;
     private int value = 0;
@@ -81,5 +83,71 @@ public class BlockingQueueDemo {
         queue2.add("Cherry");
         System.out.println(queue2);
 
+    }
+}
+*/
+
+
+class Producer implements Runnable{
+    private final BlockingQueue<Integer> queue;
+    private int value = 0;
+    public Producer(BlockingQueue<Integer>queue){
+        this.queue = queue;
+    }
+
+    @Override
+    public void run() {
+     try {
+         while (!Thread.currentThread().isInterrupted()){
+             int item = value++;
+             queue.put(item);//Block If Queue is Full
+             System.out.println("Producer Produced: " + item);
+             Thread.sleep(1000);
+         }
+     }catch (InterruptedException e){
+         Thread.currentThread().isInterrupted();
+         System.out.println("Producer Interrupted");
+     }
+    }
+}
+class Consumer implements Runnable{
+    private final BlockingQueue<Integer> queue;
+    public Consumer(BlockingQueue<Integer> queue){
+        this.queue = queue;
+    }
+    @Override
+    public void run() {
+        try{
+            while (!Thread.currentThread().isInterrupted()){
+                Integer item = queue.take();
+                System.out.println("Consumer Consumed " + item);
+                Thread.sleep(2000);
+            }
+        }catch (InterruptedException e){
+            Thread.currentThread().isInterrupted();
+            System.out.println("Consumer Interrupted");
+        }
+    }
+}
+public class BlockingQueueDemo {
+    public static void main(String[] args) throws InterruptedException {
+        BlockingQueue<Integer> boundedQueue = new ArrayBlockingQueue<Integer>(5);
+        Thread producer = new Thread(new Producer(boundedQueue),"Producer -1");
+        Thread consumer = new Thread(new Consumer(boundedQueue),"Consumer -1");
+        producer.start();
+        consumer.start();
+        //Two Lock Queue (Optionally Bounded, e:g, new LinkedBlockQueue<>(1000)
+        BlockingQueue<Integer> linkedQueue = new LinkedBlockingQueue<>();
+        linkedQueue.offer(42);
+
+
+        //Un Bounded Queue Priority Queue(Reverse Alphabetical Order)
+        BlockingQueue<String> priorityQueue = new PriorityBlockingQueue<>(11,Comparator.reverseOrder());
+        priorityQueue.put("Apple");
+        priorityQueue.put("Banana");
+        priorityQueue.put("Mango");
+        while (!priorityQueue.isEmpty()){
+            System.out.println("Priority Polled: " + priorityQueue.poll());
+        }
     }
 }

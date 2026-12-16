@@ -1,8 +1,39 @@
 package CF;
 
+import java.util.Collection;
+import java.util.Iterator;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.SynchronousQueue;
+import java.util.concurrent.TimeUnit;
 
+public class SynchronizedQueueDemo {
+    public static void main(String[] args){
+        BlockingQueue<String> queue = new SynchronousQueue<>();
+        Thread Producer = new Thread(()->{
+           try{
+               System.out.println("Producer Has Recieved The Message");
+               queue.put("Hello From The Producer");
+               System.out.println("Producer Has Transfer The Message");
+           }catch (InterruptedException e){
+               Thread.currentThread().interrupt();
+               System.out.println("Producer Has Interrupted");
+           }
+        });
+        Thread Consumer = new Thread(()->{
+            try{
+                System.out.println("Consumer Has Recieved The Message");
+                queue.put("Hello From Consumer");
+                System.out.println("Consumer Has Transfer The Message");
+            }catch (InterruptedException e){
+                Thread.currentThread().interrupt();
+                System.out.println("Consumer Has Interrupted");
+            }
+        });
+        Producer.start();
+        Consumer.start();
+    }
+}
+/*
 public class SynchronizedQueueDemo {
     public static void main(String[] args){
         BlockingQueue<String> queue = new SynchronousQueue<>();
@@ -30,4 +61,4 @@ public class SynchronizedQueueDemo {
         });
 
     }
-}
+}*/
